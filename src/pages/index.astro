@@ -441,6 +441,21 @@ const voiceMembers: Record<string, { name: string; no: string; role?: string; ye
         ))}
       </div>
     </div>
+
+    <!-- 편지 모음 책 내려받기 -->
+    <div class="letterbook reveal" id="book">
+      <a class="letterbook-cover" href="/book/" target="_blank" rel="noopener"><img src="/images/book-cover.jpg" width="640" height="908" alt="원고지에 펜글씨로 『충무로에서 민정미 드림』이라고 쓴 책 표지" loading="lazy" /></a>
+      <div class="letterbook-text">
+        <h3>충무로에서 민정미 드림</h3>
+        <p>봄부터 겨울까지 금요일마다 보내 드린 편지 가운데 스물세 통을 골라 한 권으로 묶었어요. 편지지에 펜글씨로 옮겨 적었으니, 책장 넘기듯 천천히 읽어 주세요.</p>
+        <div class="letterbook-links">
+          <a href="/book/" target="_blank" rel="noopener" class="primary-link">책장 넘겨 보기 <span class="arrow">→</span></a>
+          <a href="/book/chungmuro-letters.pdf" download="충무로에서 민정미 드림.pdf" class="ghost-link">PDF 내려받기</a>
+          <a href="/book/index.html" download="충무로에서 민정미 드림.html" class="ghost-link">넘겨 보는 파일 내려받기</a>
+        </div>
+        <p class="letterbook-note">넘겨 보는 파일은 컴퓨터에서 열어 주세요. 휴대폰에는 PDF가 편해요.</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -939,6 +954,7 @@ const voiceMembers: Record<string, { name: string; no: string; role?: string; ye
       <ul>
         <li><a href="#monthly">월간 민쌤 (ISSUE Nº 03)</a></li>
         <li><a href="#letter">민쌤 레터</a></li>
+        <li><a href="#book">편지 모음 내려받기</a></li>
         <li><a href="#why">왜 이 상품이 필요한 거지?</a></li>
         <li><a href="#chungmuro">충무로에서 보험설계사로</a></li>
         <li><a href="#therapists">보험 테라피스트들 (8)</a></li>
@@ -1176,3 +1192,19 @@ const voiceMembers: Record<string, { name: string; no: string; role?: string; ye
 </script>
 
 </Base>
+
+<style>
+  .letterbook { display: grid; grid-template-columns: 260px 1fr; gap: 56px; align-items: center; margin-top: 72px; scroll-margin-top: 130px; }
+  .letterbook-cover { display: block; }
+  .letterbook-cover img { display: block; width: 100%; height: auto; box-shadow: 0 24px 44px -20px rgba(59, 48, 37, 0.5); transition: transform 0.3s; }
+  .letterbook-cover:hover img { transform: translateY(-4px); }
+  .letterbook h3 { font-size: 30px; font-weight: 600; line-height: 1.35; word-break: keep-all; }
+  .letterbook p { margin-top: 16px; max-width: 34em; color: var(--ink-soft); word-break: keep-all; }
+  .letterbook-links { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 26px; margin-top: 28px; }
+  .letterbook .letterbook-note { font-size: 13px; }
+  @media (max-width: 760px) {
+    .letterbook { grid-template-columns: 1fr; gap: 30px; margin-top: 52px; }
+    .letterbook-cover { width: 200px; }
+    .letterbook h3 { font-size: 25px; }
+  }
+</style>
